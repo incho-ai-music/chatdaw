@@ -38,11 +38,11 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 | [项目总览][overview] | [MIDI 力度调整][midi] |
 | --- | --- |
-| [<img src="docs/media/overview-cover.jpg" alt="项目总览" width="320">][overview]<br>1:00 · 一分钟认识 ChatDaw 的工作流。 | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI 力度调整" width="320">][midi]<br>0:48 · 批量减半，保留音符强弱关系。 |
+| [<img src="docs/media/overview-cover.jpg" alt="项目总览" width="320">][overview]<br>从音频编辑、MIDI 编曲到混音。 | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI 力度调整" width="320">][midi]<br>批量减半，保留音符强弱关系。 |
 
 | [从哼唱到编曲][humming] | [一句话调整三轨混音][mixing] |
 | --- | --- |
-| [<img src="docs/media/humming-cover.jpg" alt="从哼唱到编曲" width="320">][humming]<br>0:50 · 哼唱转 MIDI，再加和弦和贝斯。 | [<img src="docs/media/mixing-cover.jpg" alt="一句话调整三轨混音" width="320">][mixing]<br>0:48 · 调低贝斯、调整吉他声像，主旋律不变。 |
+| [<img src="docs/media/humming-cover.jpg" alt="从哼唱到编曲" width="320">][humming]<br>哼唱转 MIDI，再加和弦和贝斯。 | [<img src="docs/media/mixing-cover.jpg" alt="一句话调整三轨混音" width="320">][mixing]<br>调低贝斯、调整吉他声像，主旋律不变。 |
 
 ## 快速开始
 

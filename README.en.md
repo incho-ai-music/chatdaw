@@ -38,11 +38,11 @@ We built ChatDaw so creators can finish a piece their own way once they have the
 
 | [Project overview][overview] | [MIDI velocity][midi] |
 | --- | --- |
-| [<img src="docs/media/overview-cover.jpg" alt="Project overview" width="320">][overview]<br>1:00 · Audio, MIDI, and mixing in one project. | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI velocity" width="320">][midi]<br>0:48 · Soften selected notes without flattening the dynamics. |
+| [<img src="docs/media/overview-cover.jpg" alt="Project overview" width="320">][overview]<br>Audio, MIDI, and mixing in one project. | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI velocity" width="320">][midi]<br>Soften selected notes without flattening the dynamics. |
 
 | [Humming to arrangement][humming] | [Three-track mix][mixing] |
 | --- | --- |
-| [<img src="docs/media/humming-cover.jpg" alt="Humming to arrangement" width="320">][humming]<br>0:50 · Turn a melody into MIDI, then add chords and bass. | [<img src="docs/media/mixing-cover.jpg" alt="Three-track mix" width="320">][mixing]<br>0:48 · Balance bass and guitar without changing the lead. |
+| [<img src="docs/media/humming-cover.jpg" alt="Humming to arrangement" width="320">][humming]<br>Turn a melody into MIDI, then add chords and bass. | [<img src="docs/media/mixing-cover.jpg" alt="Three-track mix" width="320">][mixing]<br>Balance bass and guitar without changing the lead. |
 
 ## Getting started
 
