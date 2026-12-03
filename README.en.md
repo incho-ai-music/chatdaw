@@ -56,7 +56,17 @@ See [installation and configuration](docs/setup.zh.md) (Chinese).
 
 Open the [four-bar chorus sample](examples/README.md), select four notes, and ask: “Reduce the selected MIDI notes’ velocity by 50% while preserving their relative dynamics.” The assistant shows which track and notes will change and waits for confirmation.
 
+**01 Select the notes**
+
+![Four selected MIDI notes in the piano roll](docs/media/midi-select.png)
+
+**02 Review the edit plan**
+
 ![ChatDaw showing the MIDI velocity edit plan](docs/media/midi-plan.png)
+
+**03 Check the result**
+
+![MIDI velocity changes after confirmation](docs/media/midi-result.png)
 
 | Note | Before | After |
 | --- | ---: | ---: |
@@ -67,12 +77,9 @@ Open the [four-bar chorus sample](examples/README.md), select four notes, and as
 
 Velocity is rounded to a MIDI integer. Pitch and position stay the same. In this demo, the language model response was mocked locally, and the edits were applied in the actual project.
 
-<details>
-<summary>View the selection and the result</summary>
+**Full sample project**
 
-[Selected notes](docs/media/midi-select.png) · [After confirmation](docs/media/midi-result.png) · [Full sample project](docs/media/four-bar-chorus.png)
-
-</details>
+![Full view of the four-bar chorus sample in ChatDaw](docs/media/four-bar-chorus.png)
 
 ## Features and support
 

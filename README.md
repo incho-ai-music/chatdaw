@@ -56,7 +56,17 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 打开[四小节副歌示例](examples/README.md)，选中四枚音符，输入「把选中的 MIDI 音符力度降低 50%，保留强弱关系。」助手会展示修改的音轨和音符范围，确认后才写入。
 
+**01 选中音符**
+
+![钢琴卷帘中选中的四个 MIDI 音符](docs/media/midi-select.png)
+
+**02 核对修改计划**
+
 ![ChatDaw 中的 MIDI 力度调整确认计划](docs/media/midi-plan.png)
+
+**03 查看修改结果**
+
+![确认执行后的 MIDI 力度调整结果](docs/media/midi-result.png)
 
 | 音符 | 修改前 | 修改后 |
 | --- | ---: | ---: |
@@ -67,12 +77,9 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 力度减半按 MIDI 整数范围取整，音高和位置不变。演示中，文本模型使用本地模拟响应，音符修改在实际工程中执行。
 
-<details>
-<summary>查看选择和修改结果</summary>
+**完整示例工程**
 
-[选中音符](docs/media/midi-select.png) · [确认后的界面](docs/media/midi-result.png) · [完整示例工程界面](docs/media/four-bar-chorus.png)
-
-</details>
+![ChatDaw 四小节副歌示例的完整工程界面](docs/media/four-bar-chorus.png)
 
 ## 功能与支持
 
