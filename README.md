@@ -65,7 +65,7 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 | 3 | 81 | 41 |
 | 4 | 56 | 28 |
 
-力度减半按 MIDI 整数范围取整，音高和位置不变。以上是候选版实拍；文本模型使用本地模拟响应，音符修改在实际工程中执行。
+力度减半按 MIDI 整数范围取整，音高和位置不变。演示中，文本模型使用本地模拟响应，音符修改在实际工程中执行。
 
 <details>
 <summary>查看选择和修改结果</summary>
@@ -95,8 +95,8 @@ ChatDaw **源码公开，采用《ChatDaw 社区许可证 1.0》**，不是 OSI 
 [商业使用说明](docs/commercial-use.zh.md) · [署名 Notice](Notice) · [第三方声明](THIRD-PARTY-NOTICES.md)
 
 [release]: https://github.com/yinhcao/chatdaw/releases
-[download]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/ChatDaw-v5.0.0-rc.2-macOS-arm64.zip
-[overview]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-overview.mp4
-[midi]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-midi-velocity.mp4
-[humming]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-humming.mp4
-[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-mixing.mp4
+[download]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/ChatDaw-v1.0.0-macOS-arm64.zip
+[overview]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-overview.mp4
+[midi]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-midi-velocity.mp4
+[humming]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-humming.mp4
+[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-mixing.mp4

@@ -65,7 +65,7 @@ Open the [four-bar chorus sample](examples/README.md), select four notes, and as
 | 3 | 81 | 41 |
 | 4 | 56 | 28 |
 
-Velocity is rounded to a MIDI integer. Pitch and position stay the same. The screenshots show the release candidate: the language model response was mocked locally, and the edits were applied in the actual project.
+Velocity is rounded to a MIDI integer. Pitch and position stay the same. In this demo, the language model response was mocked locally, and the edits were applied in the actual project.
 
 <details>
 <summary>View the selection and the result</summary>
@@ -95,8 +95,8 @@ ChatDaw is **source-available under the ChatDaw Community License 1.0**, not und
 [Commercial use guide](docs/commercial-use.en.md) · [Notice](Notice) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 [release]: https://github.com/yinhcao/chatdaw/releases
-[download]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/ChatDaw-v5.0.0-rc.2-macOS-arm64.zip
-[overview]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-overview.mp4
-[midi]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-midi-velocity.mp4
-[humming]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-humming.mp4
-[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-mixing.mp4
+[download]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/ChatDaw-v1.0.0-macOS-arm64.zip
+[overview]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-overview.mp4
+[midi]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-midi-velocity.mp4
+[humming]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-humming.mp4
+[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-mixing.mp4

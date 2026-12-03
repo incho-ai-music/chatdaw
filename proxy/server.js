@@ -107,7 +107,7 @@ const PROJECT_ROOT = path.join(__dirname, "..");
 const INSTANCE_ID = createHash("sha256").update(PROJECT_ROOT).digest("hex");
 const diagnostics = createDiagnostics({
   directory: path.join(os.homedir(), "Library", "Logs", "ChatDaw", INSTANCE_ID.slice(0, 12), String(PORT)),
-  version: require("./package.json").version + "-RC2",
+  version: require("./package.json").version,
 });
 let shuttingDown = false;
 const managedNativeProcesses = new Map();
