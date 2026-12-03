@@ -8,21 +8,29 @@
 
 ChatDaw is an AI-assisted digital audio workstation (DAW) for Apple Silicon Macs. Edit audio, arrange MIDI, and mix in the same project, or make batch edits through chat. The assistant shows what it will change and waits for your approval. Basic editing requires no API key.
 
-**[Download the preview][download] · [Watch the one-minute overview][overview]**
+**[Download the preview][download] · [Watch the demos](#video-demos)**
 
 [Getting started](#getting-started) · [Four-bar chorus sample](examples/README.md) · [Releases][release]
 
-## Project overview
+## Video demos
 
-See how ChatDaw brings audio editing, MIDI arrangement, and mixing into one project. [Watch the one-minute overview][overview]
+| [Project overview][overview] | [MIDI velocity][midi] |
+| --- | --- |
+| [<img src="docs/media/overview-cover.jpg" alt="Project overview" width="320">][overview]<br>1:00 · Audio, MIDI, and mixing in one project. | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI velocity" width="320">][midi]<br>0:48 · Soften selected notes without flattening the dynamics. |
 
-[<img src="docs/media/overview-cover.jpg" alt="ChatDaw project overview video cover" width="400">][overview]
+| [Humming to arrangement][humming] | [Three-track mix][mixing] |
+| --- | --- |
+| [<img src="docs/media/humming-cover.jpg" alt="Humming to arrangement" width="320">][humming]<br>0:50 · Turn a melody into MIDI, then add chords and bass. | [<img src="docs/media/mixing-cover.jpg" alt="Three-track mix" width="320">][mixing]<br>0:48 · Balance bass and guitar without changing the lead. |
+
+## Getting started
+
+1. Install Node.js and npm on an Apple Silicon Mac, then extract the release ZIP.
+2. Run `启动 ChatDaw.command` (Launch ChatDaw). The first launch needs internet access to install dependencies. Open the local address provided by the launcher rather than opening `web/index.html` directly.
+3. Import the sample from the project menu, or bring your own audio and MIDI. Configure your own service keys only when you need online tools.
+
+See [installation and configuration](docs/setup.zh.md) (Chinese).
 
 ## First demo: Halve MIDI note velocity
-
-Use one request to soften selected notes while preserving their relative dynamics. [Watch the MIDI velocity edit (48 seconds)][midi]
-
-[<img src="docs/media/midi-velocity-cover.jpg" alt="ChatDaw MIDI velocity demo video cover" width="400">][midi]
 
 Open the [four-bar chorus sample](examples/README.md), select four notes, and ask: “Reduce the selected MIDI notes’ velocity by 50% while preserving their relative dynamics.” The assistant shows which track and notes will change and waits for confirmation.
 
@@ -43,28 +51,6 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. The scr
 [Selected notes](docs/media/midi-select.png) · [After confirmation](docs/media/midi-result.png) · [Full sample project](docs/media/four-bar-chorus.png)
 
 </details>
-
-## More demos
-
-### From humming to an arrangement
-
-Turn a hummed melody into editable MIDI, then add chords and a bass part. [Watch the demo (50 seconds)][humming]
-
-[<img src="docs/media/humming-cover.jpg" alt="Humming arrangement in ChatDaw" width="400">][humming]
-
-### Mix three tracks with one request
-
-Turn down the bass and pan the guitar right without changing the lead melody. [Watch the demo (48 seconds)][mixing]
-
-[<img src="docs/media/mixing-cover.jpg" alt="Three-track mixing in ChatDaw" width="400">][mixing]
-
-## Getting started
-
-1. Install Node.js and npm on an Apple Silicon Mac, then extract the release ZIP.
-2. Run `启动 ChatDaw.command` (Launch ChatDaw). The first launch needs internet access to install dependencies. Open the local address provided by the launcher rather than opening `web/index.html` directly.
-3. Import the sample from the project menu, or bring your own audio and MIDI. Configure your own service keys only when you need online tools.
-
-See [installation and configuration](docs/setup.zh.md) (Chinese).
 
 ## Features and support
 

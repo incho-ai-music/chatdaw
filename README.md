@@ -8,21 +8,29 @@
 
 ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DAW）。你可以在同一个工程里剪音频、编 MIDI、做混音，也可以用自然语言批量编辑。助手会先列出要改的对象和操作，确认后再执行。基础编辑不需要 API Key。
 
-**[下载试用版][download] · [观看 1 分钟项目总览][overview]**
+**[下载试用版][download] · [看视频演示](#视频演示)**
 
 [快速开始](#快速开始) · [四小节副歌示例](examples/README.md) · [发布页][release]
 
-## 项目总览
+## 视频演示
 
-1 分钟了解 ChatDaw 如何把音频编辑、MIDI 编曲和混音放在同一个工程中。[观看项目总览（1 分钟）][overview]
+| [项目总览][overview] | [MIDI 力度调整][midi] |
+| --- | --- |
+| [<img src="docs/media/overview-cover.jpg" alt="项目总览" width="320">][overview]<br>1:00 · 一分钟认识 ChatDaw 的工作流。 | [<img src="docs/media/midi-velocity-cover.jpg" alt="MIDI 力度调整" width="320">][midi]<br>0:48 · 批量减半，保留音符强弱关系。 |
 
-[<img src="docs/media/overview-cover.jpg" alt="ChatDaw 项目总览视频封面" width="400">][overview]
+| [从哼唱到编曲][humming] | [一句话调整三轨混音][mixing] |
+| --- | --- |
+| [<img src="docs/media/humming-cover.jpg" alt="从哼唱到编曲" width="320">][humming]<br>0:50 · 哼唱转 MIDI，再加和弦和贝斯。 | [<img src="docs/media/mixing-cover.jpg" alt="一句话调整三轨混音" width="320">][mixing]<br>0:48 · 调低贝斯、调整吉他声像，主旋律不变。 |
+
+## 快速开始
+
+1. 在 Apple Silicon Mac 安装 Node.js 和 npm，获取并解压发行包。
+2. 双击 `启动 ChatDaw.command`。首次安装依赖需要联网。使用启动器打开的本地地址，不要直接双击 `web/index.html`。
+3. 通过「工程 → 导入工程」打开示例，或导入自己的音频和 MIDI。需要在线创作时再配置个人服务密钥。
+
+详见[安装与配置](docs/setup.zh.md)。
 
 ## 第一次试用：把 MIDI 力度减半
-
-用一句话批量调低选中音符的力度，保留原有的强弱关系。[观看 MIDI 力度调整视频（48 秒）][midi]
-
-[<img src="docs/media/midi-velocity-cover.jpg" alt="ChatDaw MIDI 力度调整视频封面" width="400">][midi]
 
 打开[四小节副歌示例](examples/README.md)，选中四枚音符，输入「把选中的 MIDI 音符力度降低 50%，保留强弱关系。」助手会展示修改的音轨和音符范围，确认后才写入。
 
@@ -43,28 +51,6 @@ ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DA
 [选中音符](docs/media/midi-select.png) · [确认后的界面](docs/media/midi-result.png) · [完整示例工程界面](docs/media/four-bar-chorus.png)
 
 </details>
-
-## 更多演示
-
-### 从哼唱到编曲
-
-把单声部哼唱旋律转成可编辑的 MIDI，再配上和弦和贝斯。[观看视频（50 秒）][humming]
-
-[<img src="docs/media/humming-cover.jpg" alt="ChatDaw 哼唱编曲演示" width="400">][humming]
-
-### 一句话调整三轨混音
-
-降低贝斯音量、把吉他移到右侧，保持主旋律不变。[观看视频（48 秒）][mixing]
-
-[<img src="docs/media/mixing-cover.jpg" alt="ChatDaw 三轨混音演示" width="400">][mixing]
-
-## 快速开始
-
-1. 在 Apple Silicon Mac 安装 Node.js 和 npm，获取并解压发行包。
-2. 双击 `启动 ChatDaw.command`。首次安装依赖需要联网。使用启动器打开的本地地址，不要直接双击 `web/index.html`。
-3. 通过「工程 → 导入工程」打开示例，或导入自己的音频和 MIDI。需要在线创作时再配置个人服务密钥。
-
-详见[安装与配置](docs/setup.zh.md)。
 
 ## 功能与支持
 
