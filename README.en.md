@@ -64,13 +64,21 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. The scr
 
 ChatDaw is developed and maintained by the Yinchao Yongxian team. We develop music foundation models and turn them into tools that creators and developers can use directly.
 
-We built **Yinchao** so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
+### Yinchao
 
-We built the **Yinchao API Platform** so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
+We built Yinchao so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
 
-We built **ChatDaw** so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
+[Visit Yinchao](https://web.yinchaoyongxian.com/)
 
-[Yinchao website](https://web.yinchaoyongxian.com/) · [Yinchao API Platform](https://platform.yinchaoyongxian.com/)
+### Yinchao API Platform
+
+We built the Yinchao API Platform so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
+
+[Visit the Yinchao API Platform](https://platform.yinchaoyongxian.com/)
+
+### ChatDaw
+
+We built ChatDaw so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
 
 ## Contributing
 
