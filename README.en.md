@@ -28,9 +28,7 @@ We built ChatDaw so creators can finish a piece their own way once they have the
 
 ---
 
-**[Download ChatDaw for Apple Silicon Macs][download] · [Watch the one-minute overview][overview] · [Getting started](#getting-started)**
-
-[Four-bar chorus sample](examples/README.md) · [Releases][release]
+**[Download ChatDaw][download]** (Apple Silicon Mac) · [View demos](#video-demos) · [Installation](#getting-started)
 
 <img src="docs/media/chatdaw-banner.png" alt="ChatDaw banner" width="360">
 
@@ -88,6 +86,10 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. In this
 - **Creative services:** optional music, cover art, and LRC tools. See [supported music APIs](docs/music-providers.md) (Chinese). Yinchao is not required. Live accounts and paid workflows have not been verified individually.
 - **AU / VST3:** optional local hosts for plug-ins installed by users; compatibility with every plug-in is not guaranteed.
 - **Diagnostics:** up to 4 MB of local operational logs. Crash reports export as single-line JSON and can be attached to an email manually. Nothing is uploaded automatically.
+
+## Releases
+
+[Release notes](RELEASE-NOTES.md) · [GitHub Releases][release]
 
 ## Contributing
 

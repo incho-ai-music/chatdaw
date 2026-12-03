@@ -28,9 +28,7 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 ---
 
-**[下载 ChatDaw（Apple Silicon Mac）][download] · [观看 1 分钟项目总览][overview] · [快速开始](#快速开始)**
-
-[四小节副歌示例](examples/README.md) · [发布页][release]
+**[下载 ChatDaw][download]**（Apple Silicon Mac） · [查看演示](#视频演示) · [安装说明](#快速开始)
 
 <img src="docs/media/chatdaw-banner.png" alt="ChatDaw 品牌横幅" width="360">
 
@@ -88,6 +86,10 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 - **创作服务**：音乐、封面和 LRC 可按需配置；查看[支持的音乐 API](docs/music-providers.md)。不强制使用音潮。真实线上服务的账号和付费链路未逐一验收。
 - **AU / VST3**：本机宿主为可选组件，插件由用户自行安装。未承诺所有插件兼容。
 - **诊断**：操作日志最多保留 4 MB，默认留在本机。崩溃报告导出为单行 JSON，可由用户手动附到邮件，不自动上传。
+
+## 版本与发布
+
+[版本说明](RELEASE-NOTES.md) · [发布页][release]
 
 ## 参与项目
 
