@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "fx_kw4cydi",
+      "name": "Ozone 11",
+      "reason": "user-hidden",
+      "createdAt": "2026-08-12T03:11:40.006Z",
+      "updatedAt": "2026-08-12T03:11:40.006Z"
+    },
+    {
+      "id": "native:vst3:L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvVlNUMy9Pem9uZSAxMS52c3Qz",
+      "name": "Ozone 11",
+      "reason": "auto-render-failed",
+      "lastError": "VST3 setProcessing 失败，result=3，sample32=0，sample64=1，activateInput=0，activateOutput=0",
+      "failureCount": 1,
+      "createdAt": "2026-08-12T03:40:21.711Z",
+      "updatedAt": "2026-08-12T03:40:21.711Z"
+    },
+    {
+      "id": "native:au:appl:rvb2:apple-aureverb2",
+      "name": "Apple: AUReverb2",
+      "reason": "auto-render-failed",
+      "lastError": "无效 FourCC: L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWlJYMTFEZS1lc3NBVUhvb2suY29tcG9uZW50",
+      "failureCount": 4,
+      "createdAt": "2026-08-20T07:50:25.293Z",
+      "updatedAt": "2026-08-20T07:50:30.255Z"
+    },
+    {
+      "id": "native:au:L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWlJYMTFEZS1lc3NBVUhvb2suY29tcG9uZW50",
+      "name": "iZRX11De-essAUHook",
+      "reason": "auto-render-failed",
+      "lastError": "无效 FourCC: L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWlJYMTFEZS1lc3NBVUhvb2suY29tcG9uZW50",
+      "failureCount": 2,
+      "createdAt": "2026-08-20T07:50:25.293Z",
+      "updatedAt": "2026-08-20T07:50:30.255Z"
+    },
+    {
+      "id": "native:au:appl:dely:apple-audelay",
+      "name": "Apple: AUDelay",
+      "reason": "auto-render-failed",
+      "lastError": "无效 FourCC: L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWlJYMTFEZS1lc3NBVUhvb2suY29tcG9uZW50",
+      "failureCount": 2,
+      "createdAt": "2026-08-20T07:50:25.293Z",
+      "updatedAt": "2026-08-20T07:50:30.255Z"
+    },
+    {
+      "id": "native:au:L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWk96b25lMTFNYXN0ZXJSZWJhbGFuY2VBVUhvb2suY29tcG9uZW50",
+      "name": "iZOzone11MasterRebalanceAUHook",
+      "reason": "auto-render-failed",
+      "lastError": "无效 FourCC: L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWk96b25lMTFNYXN0ZXJSZWJhbGFuY2VBVUhvb2suY29tcG9uZW50",
+      "failureCount": 5,
+      "createdAt": "2026-09-08T07:41:24.024Z",
+      "updatedAt": "2026-09-08T07:43:03.087Z"
+    },
+    {
+      "id": "native:au:L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWk96b25lMTFBVUhvb2suY29tcG9uZW50",
+      "name": "iZOzone11AUHook",
+      "reason": "auto-render-failed",
+      "lastError": "无效 FourCC: L0xpYnJhcnkvQXVkaW8vUGx1Zy1JbnMvQ29tcG9uZW50cy9pWk96b25lMTFNYXN0ZXJSZWJhbGFuY2VBVUhvb2suY29tcG9uZW50",
+      "failureCount": 5,
+      "createdAt": "2026-09-08T07:41:24.024Z",
+      "updatedAt": "2026-09-08T07:43:03.087Z"
+    }
+  ]
+}

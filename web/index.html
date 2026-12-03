@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatDaw 音乐编辑器</title>
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="/css/colleague-ui.css?v=20261012" />
+    <link rel="stylesheet" href="/css/v3-ui-integration.css?v=20261012" />
+    <link rel="stylesheet" href="/css/humming-input.css" />
+    <link rel="stylesheet" href="/css/chord-track.css" />
+    <link rel="stylesheet" href="/css/song-sections.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <div>
+          <div class="brand">ChatDaw</div>
+          <div class="project-name-row">
+            <div class="project-name" id="project-name">未命名工程</div>
+            <span id="project-save-status" class="save-status" title="工程状态">已保存</span>
+          </div>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="transport-primary">
+          <button id="btn-play" class="btn-icon" type="button" title="播放/暂停">▶</button>
+          <button id="btn-stop" class="btn-icon" type="button" title="停止">■</button>
+          <button id="btn-midi-record" class="btn-icon record-button" type="button" title="MIDI 录制">●</button>
+          <span id="midi-record-status" class="readout muted transport-status">未录制</span>
+          <div class="pos-display" id="playhead-readout">1.1.1</div>
+          <div class="bpm-chip">
+            <input id="input-bpm" type="number" min="40" max="240" step="1" />
+            <span>BPM</span>
+          </div>
+          <label class="grid-wrap">
+            网格
+            <select id="input-grid">
+              <option value="1">1/4</option>
+              <option value="0.5">1/8</option>
+              <option value="0.25" selected>1/16</option>
+              <option value="0.125">1/32</option>
+            </select>
+          </label>
+          <label class="snap-wrap">
+            <input id="input-snap" type="checkbox" checked />
+            吸附
+          </label>
+          <label class="snap-wrap">
+            <input id="input-loop" type="checkbox" />
+            循环
+          </label>
+          <label class="snap-wrap">
+            <input id="input-metronome" type="checkbox" />
+            节拍器
+          </label>
+        </div>
+        <details class="control-drawer transport-advanced">
+          <summary>更多设置</summary>
+          <div class="control-drawer-body">
+            <div class="advanced-section-title">录音与回传</div>
+            <button id="btn-audio-record" class="btn-icon record-button" type="button" title="录制音频到当前音轨">●</button>
+            <span id="audio-record-status" class="readout muted transport-status">未录音</span>
+            <button id="btn-audio-monitor" type="button" title="开启或关闭输入监听">输入监听</button>
+            <span id="audio-monitor-status" class="readout muted transport-status">未监听</span>
+            <button id="btn-midi-capture" class="btn-icon" type="button" title="采集外部音频回传">◉</button>
+            <span id="midi-capture-status" class="readout muted transport-status">未采集</span>
+            <label class="snap-wrap">
+              <input id="input-midi-punch" type="checkbox" />
+              Punch
+            </label>
+            <label class="loop-wrap midi-punch-range">
+              <span>录音从</span><input id="input-midi-punch-start" type="number" min="0" step="0.25" value="0" />
+              <span>到</span><input id="input-midi-punch-end" type="number" min="0.25" step="0.25" value="16" />
+            </label>
+            <label class="loop-wrap">
+              <span>预卷</span><input id="input-midi-preroll" type="number" min="0" max="16" step="0.25" value="0" />
+              <span>拍</span>
+            </label>
+            <label class="snap-wrap">
+              <input id="input-midi-overdub" type="checkbox" checked />
+              Overdub
+            </label>
+            <label class="loop-wrap midi-output-wrap">
+              <span>MIDI 输出</span>
+              <select id="input-midi-output" aria-label="MIDI 输出"><option value="">无输出</option></select>
+            </label>
+            <label class="loop-wrap audio-input-wrap">
+              <span>音频输入</span>
+              <select id="input-audio-device" aria-label="音频输入设备"><option value="">默认输入</option></select>
+              <select id="input-audio-channels" aria-label="音频输入通道"><option value="1">单声道</option><option value="2" selected>立体声</option></select>
+              <button id="btn-audio-devices" type="button" title="刷新音频输入设备">刷新</button>
+              <span id="audio-input-status" class="muted">未选择</span>
+            </label>
+            <div class="advanced-section-title">同步与循环范围</div>
+            <label class="loop-wrap midi-sync-wrap">
+              <input id="input-midi-clock" type="checkbox" />
+              <span>MIDI 时钟</span>
+              <span>启动</span><input id="input-midi-start-delay" type="number" min="-2000" max="2000" step="1" value="0" aria-label="MIDI 启动偏移毫秒" /><span>ms</span>
+              <span>延迟</span><input id="input-midi-output-latency" type="number" min="0" max="2000" step="1" value="0" aria-label="MIDI 输出延迟毫秒" /><span>ms</span>
+              <span>测量</span><input id="input-midi-calibration-runs" type="number" min="1" max="8" step="1" value="3" aria-label="MIDI 延迟测量次数" /><span>次</span>
+              <button id="btn-midi-calibrate" type="button" title="发送测试音并测量返回音频延迟">自动校准</button>
+              <span id="midi-calibration-status" class="muted">未测量</span>
+            </label>
+            <label class="loop-wrap">
+              <span>循环从</span><input id="input-loop-start" type="number" min="0" step="0.25" value="0" />
+              <span>到</span><input id="input-loop-end" type="number" min="0.25" step="0.25" value="16" />
+            </label>
+          </div>
+        </details>
+      </div>
+      <div class="top-actions">
+        <details class="control-drawer project-drawer">
+          <summary>工程</summary>
+          <div class="control-drawer-body project-center">
+            <div class="project-center-head">
+              <div>
+                <strong>工程中心</strong>
+                <span>管理工程、版本与导出资源</span>
+              </div>
+              <span id="project-local-save-status" class="project-local-save-status">尚未保存到本地工程文件夹</span>
+            </div>
+
+            <div class="project-primary-actions">
+              <button id="btn-new-project" class="project-danger-button" type="button" title="创建空白工程并清空当前轨道与对话历史">
+                <span class="project-action-icon">＋</span>
+                <span><strong>新建工程</strong><small>创建空白工程</small></span>
+              </button>
+              <button id="btn-save-project-local" class="btn-accent project-save-main" type="button" title="把完整 ChatDaw 工程保存到本地工程文件夹">
+                <span class="project-action-icon">↓</span>
+                <span><strong>保存工程</strong><small>保存到本地文件夹</small></span>
+              </button>
+            </div>
+
+            <section class="project-section">
+              <div class="project-section-head">
+                <strong>工程文件</strong>
+                <span>导入、导出与版本管理</span>
+              </div>
+              <div class="project-action-grid">
+                <label class="btn-file project-action-button">
+                  <span>导入工程</span>
+                  <input id="input-project-import" type="file" accept="application/json,.json,.chatdaw" hidden />
+                </label>
+                <button id="btn-export-project" class="project-action-button" type="button" title="将完整工程文件下载到浏览器默认下载目录">导出工程</button>
+              </div>
+              <div class="project-version-tools" aria-label="工程版本">
+                <button id="btn-save-version" type="button" title="保存当前工程结构版本">保存当前版本</button>
+                <select id="project-version-select" aria-label="选择工程版本">
+                  <option value="">暂无版本</option>
+                </select>
+                <button id="btn-restore-version" type="button" title="恢复选中的工程版本" disabled>恢复版本</button>
+              </div>
+              <span id="project-version-status" class="project-section-note">版本只保存工程结构，素材沿用本机资源</span>
+            </section>
+
+            <section class="project-section">
+              <div class="project-section-head">
+                <strong>MIDI</strong>
+                <span>导入、范围与格式</span>
+              </div>
+              <div class="project-action-grid">
+                <label class="btn-file project-action-button">
+                  <span>导入 MIDI</span>
+                  <input id="input-midi-import" type="file" accept=".mid,.midi,audio/midi" hidden />
+                </label>
+                <button id="btn-export-midi" class="project-action-button" type="button">导出 MIDI</button>
+              </div>
+              <div class="project-field-grid">
+                <label>
+                  <span>导出范围</span>
+                  <select id="midi-export-scope" title="选择 MIDI 导出范围" aria-label="MIDI 导出范围">
+                    <option value="all">全部轨道</option>
+                    <option value="selected">当前轨道</option>
+                    <option value="region">当前 Region</option>
+                  </select>
+                </label>
+                <label>
+                  <span>文件格式</span>
+                  <select id="midi-export-format" title="选择 Standard MIDI File 格式" aria-label="MIDI 文件格式">
+                    <option value="1">Format 1 · 多轨</option>
+                    <option value="0">Format 0 · 单轨</option>
+                  </select>
+                </label>
+              </div>
+              <button id="btn-export-midi-render" class="project-wide-secondary" type="button" title="导出给外部音源宿主的渲染事件包">导出外部渲染包</button>
+            </section>
+
+            <section class="project-section">
+              <div class="project-section-head">
+                <strong>分轨与批量导出</strong>
+                <span>Stem 与导出队列</span>
+              </div>
+              <label class="project-field-full">
+                <span>目标响度</span>
+                <select id="stem-target-lufs" title="分轨导出的目标响度">
+                  <option value="">保持原始响度</option>
+                  <option value="-14">-14 LUFS</option>
+                  <option value="-16">-16 LUFS</option>
+                  <option value="-9">-9 LUFS · Demo</option>
+                </select>
+              </label>
+              <div class="project-action-grid">
+                <button id="btn-export-all-stems" class="project-action-button" type="button" title="导出全部音频和 MIDI 音轨分轨">全部分轨</button>
+                <button id="btn-export-queue" class="project-action-button" type="button" title="按队列导出主混音与全部分轨，并下载 JSON 报告">导出队列</button>
+              </div>
+            </section>
+
+            <section class="project-section project-section-compact">
+              <div class="project-section-head">
+                <strong>资源与路由</strong>
+                <span>低频工程操作</span>
+              </div>
+              <div class="project-action-grid project-action-grid-3">
+                <button id="btn-add-bus" type="button">＋ 总线</button>
+                <button id="btn-add-return" type="button">＋ Return</button>
+                <button id="btn-refresh-plugins" type="button" title="重新扫描本机插件">刷新插件</button>
+              </div>
+            </section>
+          </div>
+        </details>
+        <button id="btn-export" class="btn-accent" type="button">导出</button>
+        <button id="btn-export-stem" type="button" title="导出当前选中音频或 MIDI 音轨的分轨">导出分轨</button>
+        <button id="btn-export-cancel" type="button" hidden>取消导出</button>
+        <div class="model-entrypoints" role="group" aria-label="模型配置入口">
+          <button id="btn-text-model-settings" type="button" aria-haspopup="dialog" aria-controls="model-settings">文本助手</button>
+          <button id="btn-music-model-settings" type="button" aria-haspopup="dialog" aria-controls="model-settings">音乐模型</button>
+        </div>
+        <button id="btn-diagnostics" type="button" aria-haspopup="dialog" aria-controls="diagnostics">诊断</button>
+        <button id="api-status" class="api-status" type="button" title="查看或修复本机服务">连接中…</button>
+      </div>
+    </header>
+
+    <dialog id="diagnostics" class="model-dialog diagnostic-dialog" aria-labelledby="diagnostics-title">
+      <header><h2 id="diagnostics-title">本机诊断</h2><form method="dialog"><button type="submit" aria-label="关闭" title="关闭">&#215;</button></form></header>
+      <p data-diag-status role="status">正在读取…</p>
+      <section data-diag-report hidden>
+        <h3>异常退出报告</h3>
+        <pre data-diag-report-text tabindex="0" aria-label="异常退出报告预览"></pre>
+        <div class="diagnostic-actions"><button type="button" data-diag-export-report>导出报告</button><a data-diag-email>打开邮件草稿</a></div>
+        <p>诊断不会自动发送。可检查并手动附上导出的报告。</p>
+      </section>
+      <h3>最近操作</h3>
+      <pre data-diag-events tabindex="0" aria-label="最近操作"></pre>
+      <footer><button type="button" data-diag-refresh>刷新</button><button type="button" data-diag-export disabled>导出日志</button><button type="button" data-diag-clear disabled>清除日志</button></footer>
+    </dialog>
+    <dialog id="model-settings" class="model-dialog" aria-labelledby="model-settings-title">
+      <header><h2 id="model-settings-title">模型设置</h2><button type="button" data-model-close aria-label="关闭" title="关闭">&#215;</button></header>
+      <div class="model-tabs" role="group" aria-label="配置类别">
+        <button type="button" data-model-tab="text" aria-pressed="true">文本助手</button>
+        <button type="button" data-model-tab="music" aria-pressed="false">音乐模型</button>
+      </div>
+      <form id="text-model-form">
+        <p data-text-status role="status">正在读取配置…</p>
+        <label>服务地址<input name="baseUrl" type="url" placeholder="https://example.com/v1" required /></label>
+        <label>模型名称<input name="model" type="text" maxlength="200" required /></label>
+        <label>API Key<input name="apiKey" type="password" maxlength="4096" autocomplete="new-password" /></label>
+        <p data-model-feedback aria-live="polite"></p>
+        <footer><button class="btn-accent" type="submit" disabled>保存配置</button></footer>
+      </form>
+      <form id="music-model-form" hidden>
+        <p data-music-status role="status">正在读取配置…</p>
+        <label>API 地址<input name="baseUrl" type="url" maxlength="300" placeholder="https://example.com/v1" required /></label>
+        <label>API Key<input name="apiKey" type="password" maxlength="4096" autocomplete="new-password" /></label>
+        <label>模型名（可选）<input name="model" type="text" maxlength="100" placeholder="留空使用默认模型" /></label>
+        <p data-model-feedback aria-live="polite"></p>
+        <footer><button class="btn-accent" type="submit" disabled>保存音乐设置</button></footer>
+      </form>
+    </dialog>
+    <dialog id="model-welcome" class="model-dialog" aria-labelledby="model-welcome-title">
+      <header><h2 id="model-welcome-title">开始使用 ChatDaw</h2></header>
+      <p>本地音频和 MIDI 可直接使用，模型服务可按需配置。</p>
+      <footer><button type="button" data-model-skip>暂时跳过</button><button type="button" class="btn-accent" data-model-setup>去配置</button></footer>
+    </dialog>
+
+    <main class="layout">
+      <aside class="panel files" id="panel-files">
+        <div class="panel-head">
+          <h2>素材</h2>
+          <div class="panel-head-actions">
+            <label class="btn-file">
+              导入
+              <input id="input-import" type="file" accept="audio/*,.mp3,.wav,.m4a,.aiff,.flac,.ogg,.mid,.midi" multiple hidden />
+            </label>
+            <button id="btn-collapse-files" class="panel-collapse-button" type="button" title="收起素材面板" aria-label="收起素材面板">‹</button>
+          </div>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+        <p class="hint">可从本机直接拖入音频；拖到时间轴会自动上轨。</p>
+      </aside>
+
+      <section class="panel daw" id="panel-daw">
+        <div class="daw-toolbar">
+          <span class="mode-pill">编曲</span>
+          <div class="toolbar-group edit-tool-switch" role="group" aria-label="时间线工具">
+            <button id="btn-pointer-tool" type="button" title="指针工具：选择和移动片段" aria-pressed="true">指针</button>
+            <button id="btn-range-tool" type="button" title="范围工具：在单条音轨上拖出时间区间；也可按住 Command 临时使用" aria-pressed="false">范围</button>
+          </div>
+          <div class="toolbar-group track-create-tools" role="group" aria-label="新建轨道">
+            <button id="btn-add-track" type="button" title="新建音频轨道">＋ 音轨</button>
+            <button id="btn-add-midi-track" type="button" title="新建 MIDI 轨道">＋ MIDI</button>
+            <button id="btn-humming-input" type="button" title="哼唱输入">哼唱</button>
+            <button id="btn-accompaniment" type="button" title="从分析或手动和弦创建本地 MIDI 伴奏">伴奏</button>
+            <button id="btn-chord-track" type="button" aria-pressed="false" title="显示工程和弦轨">和弦</button>
+            <button id="btn-song-sections" type="button" aria-pressed="false" title="显示曲式段落标记">段落</button>
+          </div>
+          <div class="toolbar-group automation-toolbar" id="automation-toolbar" data-active="false" aria-label="自动化">
+            <button id="btn-automation-mode" type="button" title="显示或隐藏轨道自动化" aria-pressed="false">自动化</button>
+            <select id="automation-param-select" class="automation-param-select" aria-label="选择自动化参数" title="选择当前轨道的自动化参数" hidden></select>
+            <span id="automation-param-count" class="automation-param-count" hidden>0 点</span>
+            <button id="btn-automation-clear" class="automation-clear-button" type="button" title="清除当前参数的全部自动化点" hidden>清除</button>
+          </div>
+          <div class="toolbar-group panel-tools" aria-label="工作区面板">
+            <button id="btn-toggle-files" type="button" title="显示或隐藏素材面板" aria-pressed="true">素材</button>
+            <button id="btn-toggle-agent" type="button" title="显示或隐藏 ChatDaw 助手" aria-pressed="false">助手</button>
+            <button id="btn-focus-daw" type="button" title="只保留编曲时间线和检查器" aria-pressed="false">专注</button>
+            <button id="btn-toggle-inspector" type="button" title="显示或隐藏轨道细节" aria-pressed="true">细节</button>
+          </div>
+          <div class="toolbar-group primary-tools">
+            <button id="btn-mixer-view" type="button" title="打开混音器">混音</button>
+            <button id="btn-mix-plan" type="button" title="打开 AI 混音方案" aria-pressed="false">AI 混音</button>
+            <button id="btn-undo" type="button" title="撤销 Cmd+Z">撤销</button>
+            <button id="btn-redo" type="button" title="重做 Shift+Cmd+Z">重做</button>
+          </div>
+          <div class="toolbar-group selection-tools" id="selection-tools" data-context="none" aria-label="片段操作">
+            <button id="btn-split" type="button">分割</button>
+            <button id="btn-trim-start" type="button">裁到播放头</button>
+            <button id="btn-duplicate-clip" type="button" title="重复 Cmd+D">重复</button>
+            <button id="btn-loop-clip" type="button" title="循环当前片段">循环×2</button>
+            <button id="btn-crossfade" type="button" title="选中同轨两个片段后交叉淡化">交叉淡化</button>
+            <button id="btn-ripple" type="button" title="右边缘编辑时让后续片段跟随移动" aria-pressed="false">Ripple</button>
+            <button id="btn-delete-clip" type="button">删除</button>
+            <button id="btn-render-clip" type="button">渲染片段</button>
+          </div>
+          <span class="toolbar-sep"></span>
+          <div class="toolbar-group view-tools">
+            <button id="btn-clip-bank" type="button" title="显示或隐藏素材库" aria-pressed="false">素材库</button>
+            <button id="btn-zoom-out" type="button" title="缩小 Cmd+-">−</button>
+            <button id="btn-fit-timeline" type="button" title="适配整个工程到当前窗口">适配</button>
+            <button id="btn-zoom-in" type="button" title="放大 Cmd++">＋</button>
+            <button id="btn-track-zoom-out" type="button" title="缩小轨道高度 Option+Cmd+- 或 Cmd+↓">↕−</button>
+            <button id="btn-track-zoom-in" type="button" title="放大轨道高度 Option+Cmd++ 或 Cmd+↑">↕＋</button>
+          </div>
+          <div class="toolbar-group time-selection-tools" id="time-selection-tools" data-active="false" aria-label="时间选区操作">
+            <span id="time-selection-label" class="readout muted">未选时间</span>
+            <button id="btn-delete-time-selection" type="button" title="删除时间选区内的音频和 MIDI">删范围</button>
+            <button id="btn-loop-time-selection" type="button" title="循环播放当前时间选区">循环范围</button>
+            <button id="btn-clear-time-selection" type="button" title="清除时间选区">清除</button>
+          </div>
+          <span id="selection-label" class="readout muted">未选中片段</span>
+          <div class="master-mini">
+	            <span>主输出</span>
+	            <div class="meter master-meter">
+	              <span id="master-rms" class="meter-fill rms"></span>
+	              <span id="master-peak" class="meter-fill peak"></span>
+	            </div>
+	            <label>
+	              <input id="master-gain" type="range" min="0" max="1" step="0.01" value="0.9" />
+	            </label>
+	            <span id="master-readout" class="readout">90%</span>
+	          </div>
+	        </div>
+
+        <section id="mix-plan-panel" class="mix-plan-panel" hidden aria-label="AI 混音方案">
+          <header class="mix-plan-head">
+            <div>
+              <span class="section-kicker">AI 混音方案</span>
+              <strong>先试听，再应用</strong>
+              <span id="mix-plan-summary" class="muted">根据当前工程生成可审阅方案</span>
+            </div>
+            <div class="mix-plan-actions">
+              <label>目标响度
+                <select id="mix-plan-target-lufs" aria-label="AI 混音方案目标响度">
+                  <option value="-14">-14 LUFS</option>
+                  <option value="-16">-16 LUFS</option>
+                  <option value="-9">-9 LUFS（演示）</option>
+                </select>
+              </label>
+              <label>侧重点
+                <select id="mix-plan-profile" aria-label="AI 混音方案侧重点">
+                  <option value="safe-master">稳妥母带</option>
+                  <option value="vocal-focus">人声优先</option>
+                  <option value="arrangement-balance">编曲平衡</option>
+                </select>
+              </label>
+              <button id="btn-build-mix-plan" type="button">生成三套方案</button>
+              <button id="btn-apply-mix-plan" type="button" disabled>应用方案</button>
+            </div>
+          </header>
+          <div id="mix-plan-options" class="mix-plan-options" role="list" aria-label="混音方案排序"></div>
+          <div id="mix-plan-changes" class="mix-plan-changes"></div>
+          <div id="mix-plan-recommendations" class="mix-plan-recommendations" aria-live="polite"></div>
+          <div class="mix-plan-preview-row">
+            <div class="mix-plan-preview-actions" role="group" aria-label="混音版本试听">
+              <button id="btn-preview-mix-original" type="button" disabled>原始</button>
+              <button id="btn-preview-mix-proposed" type="button" disabled>方案</button>
+              <button id="btn-preview-mix-applied" type="button" disabled>执行后</button>
+              <button id="btn-stop-mix-preview" type="button" disabled>停止</button>
+            </div>
+            <span id="mix-plan-preview-status" class="muted">生成方案后可试听原始与方案版本</span>
+          </div>
+          <div id="mix-plan-diff" class="mix-plan-diff" aria-live="polite"></div>
+        </section>
+
+        <div class="daw-main">
+          <div class="daw-body">
+            <div class="track-headers" id="track-headers"></div>
+            <div class="timeline-scroll" id="timeline-scroll">
+              <div class="ruler" id="ruler"></div>
+              <div class="tracks" id="tracks"></div>
+              <div class="playhead" id="playhead">
+                <button class="playhead-grip" id="playhead-grip" type="button" title="拖动播放头" aria-label="拖动播放头"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="clip-bank" id="clip-bank">
+            <div class="clip-bank-head">片段</div>
+            <div class="clip-bank-grid" id="clip-bank-grid"></div>
+          </div>
+        </div>
+
+        <section id="mixer-view" class="mixer-view" hidden aria-label="混音器">
+          <header class="mixer-view-head">
+            <div>
+              <strong>混音器</strong>
+              <span id="mixer-summary" class="muted">轨道与总线</span>
+            </div>
+            <div class="mixer-view-actions">
+              <button id="btn-add-return-mixer" type="button" title="添加 Return">+ Return</button>
+              <button id="btn-mixer-close" type="button" title="返回编曲视图">返回编曲</button>
+            </div>
+          </header>
+          <div id="mixer-channels" class="mixer-channels"></div>
+          <section id="master-analysis" class="master-analysis" aria-label="主输出分析">
+            <header class="master-analysis-head">
+              <div>
+                <strong>主输出分析</strong>
+                <span class="muted">实时 · K-weighted · 400ms / 3s / 综合</span>
+              </div>
+              <span id="master-analysis-state" class="analysis-state">等待播放</span>
+            </header>
+            <div class="master-analysis-readouts">
+              <div><span>瞬时 LUFS</span><strong id="master-lufs-m">-100.0</strong></div>
+              <div><span>短时 LUFS</span><strong id="master-lufs-s">-100.0</strong></div>
+              <div><span>综合 LUFS</span><strong id="master-lufs-i">-100.0</strong></div>
+              <div><span>True Peak</span><strong id="master-true-peak">-100.0 dB</strong></div>
+              <div><span>Peak</span><strong id="master-analysis-peak">-100.0 dB</strong></div>
+              <div><span>峰值保持</span><strong id="master-peak-hold">-100.0 dB</strong></div>
+              <div><span>相关度</span><strong id="master-correlation">0.00</strong></div>
+            </div>
+            <canvas id="master-spectrum" class="master-spectrum" aria-label="主输出频谱"></canvas>
+          </section>
+        </section>
+
+        <div class="inspector-resizer" id="inspector-resizer" role="separator" aria-orientation="horizontal" aria-label="拖动调整轨道细节区域高度" title="上下拖动调整轨道细节区域高度 · 双击恢复默认">
+          <button id="btn-inspector-collapse" class="inspector-collapse-button" type="button" title="收起轨道细节" aria-label="收起轨道细节">⌄</button>
+        </div>
+
+        <div class="inspector" id="inspector">
+          <div class="mixer-strip" id="mixer-strip">
+            <section class="inspector-control-card inspector-track-card" aria-label="轨道控制">
+              <div class="inspector-control-card-head">
+                <strong>轨道</strong>
+                <span>基础控制</span>
+              </div>
+              <div class="inspector-track-controls">
+                <label class="inspector-pan-control inspector-pan-control-row">
+                  <span class="inspector-control-label">声像</span>
+                  <span class="inspector-pan-ui">
+                    <input id="insp-pan" class="inspector-pan-hidden-input" type="range" min="-1" max="1" step="0.01" value="0" tabindex="-1" aria-hidden="true" />
+                    <span
+                      id="insp-pan-knob"
+                      class="track-pan-knob inspector-pan-knob"
+                      role="slider"
+                      tabindex="0"
+                      data-pan-value="0"
+                      aria-label="所选音轨声像"
+                      aria-valuemin="-1"
+                      aria-valuemax="1"
+                      aria-valuenow="0"
+                      aria-valuetext="C"
+                      title="声像 C · 拖动调整 · 双击回中"
+                      style="--pan-angle:0deg"
+                    >
+                      <span class="track-pan-knob-indicator" aria-hidden="true"></span>
+                    </span>
+                    <span id="insp-pan-readout" class="track-pan-readout inspector-pan-readout">C</span>
+                  </span>
+                </label>
+
+                <label class="inspector-slider-control">
+                  <span class="inspector-slider-head"><span>增益</span><output id="insp-gain-readout">85%</output></span>
+                  <input id="insp-gain" class="inspector-range" type="range" min="0" max="1" step="0.01" value="0.85" />
+                </label>
+
+                <label class="inspector-slider-control">
+                  <span class="inspector-slider-head"><span>混响发送</span><output id="insp-send-reverb-readout">0%</output></span>
+                  <input id="insp-send-reverb" class="inspector-range" type="range" min="0" max="1" step="0.01" value="0" />
+                </label>
+              </div>
+            </section>
+
+            <section class="clip-edit-controls inspector-control-card" aria-label="片段淡化">
+              <div class="inspector-control-card-head">
+                <strong>片段淡化</strong>
+                <span id="insp-fade-readout">未选中片段</span>
+              </div>
+              <label class="inspector-slider-control">
+                <span class="inspector-slider-head"><span>淡入</span><output id="insp-fade-in-readout">0.00s</output></span>
+                <input id="insp-fade-in" class="inspector-range" type="range" min="0" max="4" step="0.01" value="0" />
+              </label>
+              <label class="inspector-slider-control">
+                <span class="inspector-slider-head"><span>淡出</span><output id="insp-fade-out-readout">0.00s</output></span>
+                <input id="insp-fade-out" class="inspector-range" type="range" min="0" max="4" step="0.01" value="0" />
+              </label>
+            </section>
+
+            <details class="inspector-advanced-controls"><summary>时间伸缩与瞬态</summary>
+              <div class="clip-stretch-controls">
+	                <strong>时间伸缩</strong>
+	                <label>目标长度 <input id="insp-stretch-duration" type="number" min="0.05" max="3600" step="0.01" value="1" /> 秒</label>
+	                <button id="btn-apply-stretch" type="button">拉伸</button>
+	                <span id="insp-stretch-readout" class="muted">选择片段后可调整</span>
+	                <div class="clip-transient-controls">
+	                  <button id="btn-detect-transients" type="button">检测瞬态</button>
+	                  <button id="btn-align-transients" type="button" title="选中两个片段后，将当前片段的首瞬态对齐到另一个片段">首瞬态对齐</button>
+	                  <span id="insp-transient-status" class="muted">未检测</span>
+	                </div>
+	              </div>
+            </details>
+
+            <section class="fx-quick inspector-control-card" aria-label="快速效果">
+              <div class="inspector-control-card-head"><strong>快速效果</strong></div>
+              <div class="fx-quick-grid">
+                <button type="button" id="insp-add-eq">+ EQ</button>
+                <button type="button" id="insp-add-delay">+ 延迟</button>
+                <button type="button" id="insp-add-reverb">+ 混响</button>
+              </div>
+            </section>
+            <div class="automation-panel" id="automation-panel" hidden aria-hidden="true"></div>
+            <div class="effect-rack" id="effect-rack"></div>
+	          </div>
+          <div class="wave-editor">
+            <section class="midi-take-panel" id="midi-take-panel" hidden aria-label="MIDI Take 管理"></section>
+            <div class="piano-roll-panel" id="piano-roll-panel" hidden></div>
+            <div class="wave-meta">
+              <span id="insp-clip-name">选择一个片段</span>
+              <span id="insp-clip-stats" class="muted"></span>
+            </div>
+            <div class="clip-preview-controls" id="clip-preview-controls" aria-label="原音与处理后预览">
+              <strong>A/B 预览</strong>
+              <button id="btn-preview-original" type="button" title="播放未经过当前音轨效果器的原音">原音</button>
+              <button id="btn-preview-processed" type="button" title="播放经过当前音轨效果器的处理后版本">处理后</button>
+              <button id="btn-preview-stop" type="button" title="停止当前片段预览" hidden>停止</button>
+              <span id="clip-preview-status" class="muted">选择片段后可预览</span>
+            </div>
+            <canvas id="insp-wave"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel agent" id="panel-agent" data-busy="false">
+        <div class="panel-head agent-head">
+          <div class="agent-title agent-identity">
+            <span class="agent-avatar-shell" aria-hidden="true">
+            </span>
+            <span class="agent-title-stack">
+              <span class="agent-title-topline">
+                <span class="agent-kicker">音乐助手</span>
+                <span class="agent-status-pill" id="agent-status-pill" title="AI 可用">
+                  <i class="agent-status-dot" aria-hidden="true"></i>
+                  <span id="agent-status-text">就绪</span>
+                </span>
+              </span>
+              <h2>ChatDaw 助手</h2>
+              <span class="agent-subtitle"></span>
+            </span>
+          </div>
+          <button type="button" id="agent-clear-memory" class="agent-memory-clear" title="清除已明确保存的助手记忆">清除记忆</button>
+        </div>
+
+        <div class="agent-context-bar" id="agent-context-bar" aria-label="AI 当前工程上下文">
+          <div class="agent-context-meta">
+            <span>当前工程</span>
+            <strong id="agent-context-project">未命名工程</strong>
+          </div>
+          <div class="agent-context-chips">
+            <span id="agent-context-track" class="agent-context-chip" data-active="false">未选轨道</span>
+            <span id="agent-context-selection" class="agent-context-chip" data-active="false">无选区</span>
+          </div>
+        </div>
+
+        <div id="chat-log" class="chat-log"></div>
+
+        <form id="chat-form" class="chat-form">
+          <div class="agent-composer-shell">
+            <textarea
+              id="chat-input"
+              rows="3"
+              placeholder="告诉 ChatDaw 你想对当前工程做什么…"
+            ></textarea>
+            <div class="agent-composer-footer">
+              <div class="agent-composer-scope" aria-label="当前 AI 作用范围">
+                <span id="agent-scope-track" class="agent-scope-chip" data-active="false">@ 当前轨道</span>
+                <span id="agent-scope-selection" class="agent-scope-chip" data-active="false">@ 当前选区</span>
+              </div>
+              <span class="agent-shortcut" title="Enter 发送，Shift+Enter 换行">↵</span>
+              <button type="submit" id="chat-send" class="btn-accent">发送</button>
+            </div>
+          </div>
+        </form>
+      </aside>
+    </main>
+
+    <dialog id="plugin-editor" class="plugin-editor" aria-labelledby="plugin-editor-title">
+      <div class="plugin-editor-shell">
+        <header class="plugin-editor-head">
+          <div class="plugin-editor-title-wrap">
+            <span class="plugin-editor-kicker">插件编辑器</span>
+            <h2 id="plugin-editor-title">插件</h2>
+            <span id="plugin-editor-subtitle" class="muted"></span>
+          </div>
+          <button id="plugin-editor-close" class="btn-icon" type="button" title="关闭插件编辑器" aria-label="关闭插件编辑器">×</button>
+        </header>
+        <div id="plugin-editor-body" class="plugin-editor-body"></div>
+      </div>
+    </dialog>
+	    <div id="track-context-menu" class="track-context-menu" hidden role="menu" aria-label="音轨操作">
+	      <button type="button" data-track-context-action="select" role="menuitem">选择音轨</button>
+	      <button type="button" data-track-context-action="duplicate" role="menuitem">复制音轨</button>
+	      <button type="button" class="danger-button" data-track-context-action="delete" role="menuitem">删除音轨</button>
+	    </div>
+	    <div id="clip-context-menu" class="track-context-menu" hidden role="menu" aria-label="片段操作">
+	      <button type="button" data-clip-context-action="select" role="menuitem">选择片段</button>
+	      <button type="button" data-clip-context-action="duplicate" role="menuitem">复制片段</button>
+	      <button type="button" data-clip-context-action="split" role="menuitem">在播放头分割</button>
+	      <button type="button" class="danger-button" data-clip-context-action="delete" role="menuitem">删除片段</button>
+	    </div>
+	    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/app.js?v=20261012-v3-piano"></script>
+	  </body>
+</html>

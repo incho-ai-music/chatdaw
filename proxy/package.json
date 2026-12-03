@@ -1,0 +1,29 @@
+{
+  "name": "chatdaw-proxy",
+  "version": "5.0.0",
+  "private": true,
+  "description": "ChatDaw local proxy for AI tools, music generation, and native host bridge",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:web": "node scripts/start-web.mjs",
+    "test:music": "node scripts/test-music-adapters.cjs",
+    "test:diagnostics": "node scripts/test-diagnostics.cjs",
+    "native:au": "cd ../native-host/au-host && swift run chatdaw-au-host",
+    "native:au-gui": "cd ../native-host/au-host && swift run chatdaw-au-gui",
+    "native:audio-return": "cd ../native-host/audio-return-host && swift run chatdaw-audio-return-host",
+    "native:vst3": "bash ../native-host/vst3-host/build.sh",
+    "start:all": "bash scripts/start-chatdaw.sh",
+    "stop:all": "bash scripts/stop-chatdaw.sh"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.22.3",
+    "smplr": "1.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "pitchy": "4.1.0"
+  }
+}

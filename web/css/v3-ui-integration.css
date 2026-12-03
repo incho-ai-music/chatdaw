@@ -1,0 +1,146 @@
+/* V3 capabilities rendered within the colleague v0.11.22 visual baseline. */
+.inspector-advanced-controls {
+  border: 1px solid #505761;
+  border-radius: 6px;
+  background: #353a41;
+  padding: 10px;
+}
+.inspector-advanced-controls summary {
+  cursor: pointer;
+  color: #c3c9d0;
+  font-size: 12px;
+}
+.inspector-advanced-controls .clip-stretch-controls {
+  padding-top: 8px;
+  min-width: 0;
+}
+.inspector-advanced-controls input { width: 76px; min-width: 0; }
+.track-header-more .freeze-track-button { margin: 5px 0; }
+.track-header .title { flex-shrink: 0; min-height: 16px; }
+.track-header { justify-content: flex-start; padding-block: 6px; gap: 3px; }
+.track-header .track-toggles,
+.track-header .track-mix-controls { flex-shrink: 0; }
+.file-music-analysis { color: #bec6d0; min-width: 0; overflow-wrap: anywhere; }
+.file-list li:has(.file-music-analysis) { grid-template-columns: minmax(0, 1fr) auto; }
+.file-list li:has(.file-music-analysis) > div:first-child { min-width: 0; }
+.file-list li > .file-music-analysis { grid-column: 1 / -1; }
+.file-music-analysis summary { color: #8bdcc8; }
+.music-analysis-grid b { color: #eef2f5; }
+.music-analysis-editor-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.music-analysis-editor-fields label { min-width: 0; }
+.music-analysis-editor-fields input,
+.music-analysis-editor-fields select { width: 100%; max-width: 100%; }
+.music-analysis-editor input,
+.music-analysis-editor select { color: #eef2f5; background: #353b44; }
+.music-analysis-chord-table { min-width: 0; max-width: 100%; background: #30353d; border-color: #505761; }
+.music-analysis-chord-head { background: #3d434c; }
+.clip-analysis-chords { z-index: 2; bottom: 6px; }
+.clip-analysis-chord { background: rgba(15, 20, 28, 0.2); }
+
+.piano-note { --midi-velocity-color: var(--midi-note-color, #65d8c0); }
+.piano-roll-surface { --piano-bar-px: 192px; --piano-beat-px: 48px; }
+.piano-time-ruler {
+  position: absolute;
+  z-index: 2;
+  background: #343840;
+  border-bottom: 1px solid #555d67;
+  color: #c3c9d0;
+}
+.piano-time-ruler::before { display: none; }
+.piano-roll-ruler-shell { flex-shrink: 0; margin-top: 6px; }
+.piano-time-ruler span { font: 10px var(--mono); }
+.piano-playhead { z-index: 7; }
+.piano-key[data-midi-key-pitch] { pointer-events: auto; cursor: pointer; }
+.piano-view-controls { display: flex; flex-wrap: nowrap; gap: 4px; max-width: 100%; overflow-x: auto; }
+.piano-view-controls > * { flex-shrink: 0; }
+.piano-roll-title { min-width: 0; }
+.piano-roll-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piano-roll-tools { align-items: center; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-block: 4px; }
+.piano-roll-tools > * { flex-shrink: 0; }
+.piano-midi-edit-tools { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+.piano-midi-edit-tools > .piano-take { min-width: 0; max-width: 100%; }
+.piano-midi-edit-tools .piano-velocity-control { flex-wrap: wrap; }
+.piano-midi-edit-tools input[type="number"] { width: 58px; flex: 0 0 58px; }
+.piano-midi-edit-tools [data-midi-edit-scope] { max-width: 170px; }
+.piano-note-inspector { overflow-x: auto; flex-wrap: nowrap; }
+.piano-note-inspector > * { flex-shrink: 0; white-space: nowrap; }
+.piano-note-inspector label { display: inline-flex; align-items: center; }
+.daw.midi-inspector-open .wave-editor { overflow: hidden; }
+.daw.midi-inspector-open .piano-roll-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  padding: 6px 10px;
+}
+.daw.midi-inspector-open .piano-roll-grid { flex: 1; min-height: 80px; max-height: none; }
+.piano-roll-head,
+.piano-roll-tools,
+.piano-roll-ruler-shell,
+.piano-advanced-tools,
+.piano-note-inspector,
+.midi-lane-head,
+.midi-lane-viewport,
+.piano-roll-foot { flex-shrink: 0; }
+.piano-advanced-tools[open] { max-height: 130px; overflow: auto; }
+.piano-roll-foot { font-size: 10px; }
+.midi-take-panel { flex-shrink: 0; max-height: 100px; overflow: auto; }
+.piano-advanced-tools {
+  border-top: 1px solid #505761;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.piano-advanced-tools summary { cursor: pointer; color: #b8c0cb; font-size: 11px; }
+.piano-advanced-tools[open] { padding-bottom: 8px; }
+.midi-voice-controls,
+.midi-quantize-controls { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; }
+.midi-voice-controls input { max-width: 68px; }
+.piano-velocity-readout { font: 11px var(--mono); min-width: 22px; }
+.midi-region {
+  background: color-mix(in srgb, var(--midi-region-color, #9a7bc8) 55%, #343841);
+  border-color: rgba(235, 240, 245, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.midi-region.selected { border-color: #c1d8ff; box-shadow: 0 0 0 1px #8db7ed; }
+
+.panel.agent .agent-image-result img { max-width: 100%; width: 100%; height: auto; border-radius: 6px; }
+.panel.agent .agent-lrc-preview,
+.panel.agent .agent-music-lyrics,
+.panel.agent .file-lyrics pre {
+  background: #30353c;
+  color: #dbe2eb;
+  border-color: #515862;
+}
+.panel.agent .agent-batch-progress {
+  border-color: #565e68;
+  background: #373d45;
+  color: #dbe2eb;
+}
+.panel.agent .agent-batch-progress-list li { background: #30353c; border-color: #515862; }
+.panel.agent .agent-lrc-meta,
+.panel.agent .agent-music-meta { color: #b8c1cd; }
+.panel.agent .agent-music-track { border-color: #515862; background: #363c44; }
+.agent-title-stack { min-width: 0; }
+.bubble.user::before { content: "你"; }
+.bubble.assistant::before { content: "ChatDaw"; }
+.agent-context-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-center .project-action-grid,
+.project-center .project-field-grid { min-width: 0; }
+.project-center .project-field-grid select { max-width: 100%; }
+
+@media (max-width: 760px) {
+  .project-center { max-width: calc(100vw - 24px); }
+  .piano-view-controls { justify-content: flex-start; }
+  .piano-roll-head { flex-wrap: wrap; }
+}
+/* Resumable music jobs stay in a compact assistant disclosure. */
+:is(.agent-music-recovery, .agent-reference-recovery) { flex: 0 0 auto; margin: 8px 12px; padding: 8px; border: 1px solid #424752; border-radius: 6px; max-height: 240px; overflow: auto; font-size: 12px; }
+:is(.agent-music-recovery, .agent-reference-recovery)[hidden] { display: none; }
+:is(.agent-music-recovery, .agent-reference-recovery) summary { cursor: pointer; color: #d7dce5; }
+:is(.agent-music-job, .agent-reference-job) { display: grid; gap: 5px; padding: 10px 0; border-bottom: 1px solid #353943; }
+:is(.agent-music-job, .agent-reference-job):last-child { border-bottom: 0; }
+:is(.agent-music-job, .agent-reference-job) :is(strong, small, p) { overflow-wrap: anywhere; margin: 0; }
+:is(.agent-music-job, .agent-reference-job) :is(span, small) { color: #a6afbe; }
+:is(.agent-music-job, .agent-reference-job) button { justify-self: start; }
+.agent-operation-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.agent-operation-actions small { flex: 1 1 100%; overflow-wrap: anywhere; color: #b8c1cd; }

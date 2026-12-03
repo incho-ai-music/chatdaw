@@ -1,0 +1,34 @@
+.daw-body.has-song-sections { grid-template-rows: 34px minmax(0, 1fr); }
+.daw-body.has-song-sections.has-chord-conductor { grid-template-rows: 34px 38px minmax(0, 1fr); }
+.song-sections-band { grid-column: 1 / -1; display: grid; grid-template-columns: var(--section-head-width, 220px) minmax(0, 1fr); min-width: 0; border-bottom: 1px solid #414b56; background: #1d242c; }
+.song-sections-band[hidden], .song-section-dialog [hidden] { display: none !important; }
+.song-sections-head { display: flex; align-items: center; gap: 5px; padding: 0 8px; border-right: 1px solid #414b56; overflow-x: auto; scrollbar-width: none; }
+.song-sections-head strong { font-size: 12px; margin-right: auto; white-space: nowrap; }
+.song-sections-head button { font-size: 11px; padding: 2px 5px; min-height: 25px; }
+.song-sections-head > * { flex-shrink: 0; }
+.song-sections-scroll { overflow: auto hidden; min-width: 0; scrollbar-width: none; }
+.song-sections-scroll::-webkit-scrollbar { display: none; }
+.song-sections-events { position: relative; height: 33px; }
+.song-section-event { position: absolute; top: 4px; height: 25px; min-width: 0; padding: 0 7px; border-radius: 3px; box-sizing: border-box; overflow: hidden; text-align: left; font-size: 12px; background: #344b60; border: 1px solid #7397b9; color: #f1f4f8; }
+.song-section-event[data-section-type="verse"] { background: #36564e; border-color: #75a795; }
+.song-section-event[data-section-type="prechorus"] { background: #695932; border-color: #baaa70; }
+.song-section-event[data-section-type="chorus"] { background: #713e4d; border-color: #cd8198; }
+.song-section-event[data-section-type="bridge"] { background: #58486a; border-color: #a795c0; }
+.song-section-event[data-section-type="instrumental"] { background: #35606a; border-color: #7bb4bf; }
+.song-section-event[data-section-type="outro"] { background: #57505b; border-color: #aaa0b0; }
+.song-section-event[data-section-type="custom"] { background: #4a515c; border-color: #8f9dad; }
+.song-section-event > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.song-section-event[aria-pressed="true"] { outline: 2px solid #eceff3; outline-offset: -3px; }
+.song-section-event:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+.song-section-dialog { width: min(560px, calc(100vw - 32px)); }
+.song-section-dialog form { display: grid; gap: 14px; }
+.song-section-dialog .reference-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.song-section-dialog label { min-width: 0; }
+.song-section-dialog input, .song-section-dialog select { width: 100%; min-width: 0; box-sizing: border-box; }
+.song-section-dialog [data-section-status] { min-height: 20px; margin: 0; color: #e6bd88; overflow-wrap: anywhere; }
+.song-section-dialog footer { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .layout.song-sections-visible,
+  .layout.song-sections-visible.files-collapsed,
+  .layout.song-sections-visible.agent-collapsed { grid-template-columns: minmax(0, 1fr); }
+}

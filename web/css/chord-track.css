@@ -1,0 +1,45 @@
+.daw-body.has-chord-conductor { grid-template-rows: 38px minmax(0, 1fr); }
+.chord-conductor { grid-column: 1 / -1; display: grid; grid-template-columns: var(--chord-head-width, 220px) minmax(0, 1fr); min-width: 0; border-bottom: 1px solid #434453; background: #1d2029; }
+.chord-conductor[hidden], .chord-track-dialog [hidden] { display: none !important; }
+.chord-track-head { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; border-right: 1px solid #434453; }
+.chord-track-head strong { font-size: 12px; margin-right: auto; white-space: nowrap; }
+.chord-track-head button { font-size: 11px; padding: 2px 5px; min-height: 25px; }
+.chord-track-head strong, .chord-track-head button { flex-shrink: 0; }
+.chord-track-scroll { overflow: auto hidden; scrollbar-width: none; min-width: 0; }
+.chord-track-scroll::-webkit-scrollbar { display: none; }
+.chord-track-events { height: 37px; position: relative; }
+.chord-event { position: absolute; top: 4px; height: 29px; min-width: 0; box-sizing: border-box; border-radius: 3px; background: #504367; color: #f3edf9; border: 1px solid #8a79a3; padding: 0 6px; overflow: hidden; text-align: left; font-size: 12px; touch-action: none; cursor: grab; }
+.chord-event > span:first-child { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+.chord-event[aria-pressed="true"] { background: #68567f; border-color: #d9bfff; }
+.chord-event:focus-visible { outline: 2px solid #ece2ff; outline-offset: -3px; }
+.chord-resize { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize; }
+.chord-track-dialog { width: min(540px, calc(100vw - 32px)); }
+.chord-track-dialog form { display: grid; gap: 14px; }
+.chord-track-dialog .reference-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chord-track-dialog label { min-width: 0; }
+.chord-track-dialog input, .chord-track-dialog select { width: 100%; box-sizing: border-box; }
+.chord-track-dialog [data-chord-status] { min-height: 20px; color: #efb67c; margin: 0; }
+.chord-track-dialog footer { flex-wrap: wrap; }
+.analysis-chord-track-dialog { width: min(700px, calc(100vw - 32px)); }
+.analysis-chord-track-dialog [hidden] { display: none !important; }
+.analysis-chord-track-dialog label { min-width: 0; }
+.analysis-chord-track-dialog input, .analysis-chord-track-dialog select { width: 100%; min-width: 0; box-sizing: border-box; }
+.analysis-chord-track-dialog [data-harmony-summary] { margin-top: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.analysis-chord-track-dialog [data-harmony-status] { min-height: 20px; color: #e6bd88; }
+.analysis-chord-track-dialog [data-harmony-warnings] { font-size: 12px; color: #c9b99e; }
+.analysis-chord-preview { max-height: 250px; overflow: auto; margin-top: 12px; }
+.analysis-chord-preview table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.analysis-chord-preview th, .analysis-chord-preview td { padding: 7px; text-align: left; border-bottom: 1px solid #454652; }
+.analysis-chord-track-dialog footer { flex-wrap: wrap; }
+.chord-copy-dialog { width: min(680px, calc(100vw - 32px)); }
+.chord-copy-dialog [hidden] { display: none !important; }
+.chord-copy-dialog .reference-options label { flex: 1; min-width: 100px; }
+.chord-copy-dialog input { width: 100%; min-width: 0; box-sizing: border-box; }
+.chord-copy-dialog [data-copy-summary] { margin-top: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.chord-copy-dialog [data-copy-status] { min-height: 20px; color: #e6bd88; }
+.chord-copy-dialog footer { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .layout.chord-track-visible,
+  .layout.chord-track-visible.files-collapsed,
+  .layout.chord-track-visible.agent-collapsed { grid-template-columns: minmax(0, 1fr); }
+}
