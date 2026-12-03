@@ -1,26 +1,16 @@
 # ChatDaw
 
+<img src="docs/media/chatdaw-banner.png" alt="ChatDaw 品牌横幅" width="420">
+
 [中文](README.md) · [English](README.en.md)
 
 **用对话编辑音乐工程，修改前先看计划。**
 
 ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DAW）。你可以在同一个工程里剪音频、编 MIDI、做混音，也可以用自然语言批量编辑。助手会先列出要改的对象和操作，确认后再执行。基础编辑不需要 API Key。
 
-[快速开始](#快速开始) · [四小节副歌示例](examples/README.md) · [版本说明](RELEASE-NOTES.md)
+**[下载试用版][download] · [观看 1 分钟项目总览][overview]**
 
-<!-- Release links: one-minute project overview and release ZIP. -->
-
-## 关于音潮涌现
-
-ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也把这些能力做成创作者和开发者能直接使用的工具。
-
-我们做**「音潮」**，是为了让更多人能把灵感做成歌。一段文字、一张图片，或者一段音频，都可以成为创作的起点。生成之后，也可以继续打磨、分享自己的作品。
-
-我们做**「音潮 API 开放平台」**，是为了让开发者不用从头搭建音乐生成能力，就能把歌曲、歌词和纯音乐生成接到自己的产品里。
-
-我们做**「ChatDaw」**，是为了让创作者在有了素材之后，还能按自己的想法把作品做完。副歌要不要重剪，钢琴要不要轻一点，这些决定仍然由你来做。你可以自己编辑，也可以让助手先列出修改计划，确认后再执行。
-
-[音潮官网](https://web.yinchaoyongxian.com/) · [音潮 API 开放平台](https://platform.yinchaoyongxian.com/)
+[快速开始](#快速开始) · [四小节副歌示例](examples/README.md) · [发布页][release]
 
 ## 第一次试用：把 MIDI 力度减半
 
@@ -44,14 +34,21 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 </details>
 
-<!-- Release video: MIDI note velocity. -->
+[观看 MIDI 力度调整视频（48 秒）][midi]
 
 ## 更多演示
 
-- **从哼唱到编曲**：把单声部哼唱旋律转成可编辑的 MIDI，再配上和弦和贝斯。
-- **一句话调整三轨混音**：降低贝斯音量、把吉他移到右侧，保持主旋律不变。
+### 从哼唱到编曲
 
-<!-- Release videos: humming arrangement and three-track mixing. -->
+把单声部哼唱旋律转成可编辑的 MIDI，再配上和弦和贝斯。[观看视频（50 秒）][humming]
+
+[<img src="docs/media/humming-cover.jpg" alt="ChatDaw 哼唱编曲演示" width="400">][humming]
+
+### 一句话调整三轨混音
+
+降低贝斯音量、把吉他移到右侧，保持主旋律不变。[观看视频（48 秒）][mixing]
+
+[<img src="docs/media/mixing-cover.jpg" alt="ChatDaw 三轨混音演示" width="400">][mixing]
 
 ## 快速开始
 
@@ -69,6 +66,18 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 - **AU / VST3**：本机宿主为可选组件，插件由用户自行安装。未承诺所有插件兼容。
 - **诊断**：操作日志最多保留 4 MB，默认留在本机。崩溃报告导出为单行 JSON，可由用户手动附到邮件，不自动上传。
 
+## 关于音潮涌现
+
+ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也把这些能力做成创作者和开发者能直接使用的工具。
+
+我们做**「音潮」**，是为了让更多人能把灵感做成歌。一段文字、一张图片，或者一段音频，都可以成为创作的起点。生成之后，也可以继续打磨、分享自己的作品。
+
+我们做**「音潮 API 开放平台」**，是为了让开发者不用从头搭建音乐生成能力，就能把歌曲、歌词和纯音乐生成接到自己的产品里。
+
+我们做**「ChatDaw」**，是为了让创作者在有了素材之后，还能按自己的想法把作品做完。副歌要不要重剪，钢琴要不要轻一点，这些决定仍然由你来做。你可以自己编辑，也可以让助手先列出修改计划，确认后再执行。
+
+[音潮官网](https://web.yinchaoyongxian.com/) · [音潮 API 开放平台](https://platform.yinchaoyongxian.com/)
+
 ## 参与项目
 
 核心贡献者：[@liuzhongbo97](https://github.com/liuzhongbo97) · [@Zephyrshine](https://github.com/Zephyrshine)
@@ -80,3 +89,10 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 ChatDaw **源码公开，采用《ChatDaw 社区许可证 1.0》**，不是 OSI 定义下的开源许可证。具体授权范围、商业集成营收门槛及须单独授权的情形，以[许可证正文](LICENSE.md)为准。
 
 [商业使用说明](docs/commercial-use.zh.md) · [署名 Notice](Notice) · [第三方声明](THIRD-PARTY-NOTICES.md)
+
+[release]: https://github.com/yinhcao/chatdaw/releases
+[download]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/ChatDaw-v5.0.0-rc.2-macOS-arm64.zip
+[overview]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-overview.mp4
+[midi]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-midi-velocity.mp4
+[humming]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-humming.mp4
+[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-mixing.mp4

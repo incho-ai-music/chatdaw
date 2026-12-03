@@ -1,26 +1,16 @@
 # ChatDaw
 
+<img src="docs/media/chatdaw-banner.png" alt="ChatDaw banner" width="420">
+
 [中文](README.md) · [English](README.en.md)
 
 **Edit music in chat. Review the plan before it runs.**
 
 ChatDaw is an AI-assisted digital audio workstation (DAW) for Apple Silicon Macs. Edit audio, arrange MIDI, and mix in the same project, or make batch edits through chat. The assistant shows what it will change and waits for your approval. Basic editing requires no API key.
 
-[Getting started](#getting-started) · [Four-bar chorus sample](examples/README.md) · [Release notes](RELEASE-NOTES.md)
+**[Download the preview][download] · [Watch the one-minute overview][overview]**
 
-<!-- Release links: one-minute project overview and release ZIP. -->
-
-## About Yinchao Yongxian
-
-ChatDaw is developed and maintained by the Yinchao Yongxian team. We develop music foundation models and turn them into tools that creators and developers can use directly.
-
-We built **Yinchao** so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
-
-We built the **Yinchao API Platform** so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
-
-We built **ChatDaw** so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
-
-[Yinchao website](https://web.yinchaoyongxian.com/) · [Yinchao API Platform](https://platform.yinchaoyongxian.com/)
+[Getting started](#getting-started) · [Four-bar chorus sample](examples/README.md) · [Releases][release]
 
 ## First demo: Halve MIDI note velocity
 
@@ -44,14 +34,21 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. The scr
 
 </details>
 
-<!-- Release video: MIDI note velocity. -->
+[Watch the MIDI velocity edit (48 seconds)][midi]
 
 ## More demos
 
-- **From humming to an arrangement:** Turn a hummed melody into editable MIDI, then add chords and a bass part.
-- **Mix three tracks with one request:** Turn down the bass and pan the guitar right while leaving the lead melody unchanged.
+### From humming to an arrangement
 
-<!-- Release videos: humming arrangement and three-track mixing. -->
+Turn a hummed melody into editable MIDI, then add chords and a bass part. [Watch the demo (50 seconds)][humming]
+
+[<img src="docs/media/humming-cover.jpg" alt="Humming arrangement in ChatDaw" width="400">][humming]
+
+### Mix three tracks with one request
+
+Turn down the bass and pan the guitar right without changing the lead melody. [Watch the demo (48 seconds)][mixing]
+
+[<img src="docs/media/mixing-cover.jpg" alt="Three-track mixing in ChatDaw" width="400">][mixing]
 
 ## Getting started
 
@@ -69,6 +66,18 @@ See [installation and configuration](docs/setup.zh.md) (Chinese).
 - **AU / VST3:** optional local hosts for plug-ins installed by users; compatibility with every plug-in is not guaranteed.
 - **Diagnostics:** up to 4 MB of local operational logs. Crash reports export as single-line JSON and can be attached to an email manually. Nothing is uploaded automatically.
 
+## About Yinchao Yongxian
+
+ChatDaw is developed and maintained by the Yinchao Yongxian team. We develop music foundation models and turn them into tools that creators and developers can use directly.
+
+We built **Yinchao** so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
+
+We built the **Yinchao API Platform** so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
+
+We built **ChatDaw** so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
+
+[Yinchao website](https://web.yinchaoyongxian.com/) · [Yinchao API Platform](https://platform.yinchaoyongxian.com/)
+
 ## Contributing
 
 Core Contributors: [@liuzhongbo97](https://github.com/liuzhongbo97) · [@Zephyrshine](https://github.com/Zephyrshine)
@@ -80,3 +89,10 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [security reporting](SECURITY.md). Relea
 ChatDaw is **source-available under the ChatDaw Community License 1.0**, not under an OSI-approved open-source license. See the [controlling Chinese license](LICENSE.md) for the terms, revenue threshold, and uses that require separate written authorization.
 
 [Commercial use guide](docs/commercial-use.en.md) · [Notice](Notice) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+
+[release]: https://github.com/yinhcao/chatdaw/releases
+[download]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/ChatDaw-v5.0.0-rc.2-macOS-arm64.zip
+[overview]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-overview.mp4
+[midi]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-midi-velocity.mp4
+[humming]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-humming.mp4
+[mixing]: https://github.com/yinhcao/chatdaw/releases/download/v5.0.0-rc.2/chatdaw-mixing.mp4
