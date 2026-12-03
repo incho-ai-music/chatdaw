@@ -1,16 +1,38 @@
 # ChatDaw
 
-<img src="docs/media/chatdaw-banner.png" alt="ChatDaw banner" width="420">
-
 [中文](README.md) · [English](README.en.md)
 
 **Edit music in chat. Review the plan before it runs.**
 
 ChatDaw is an AI-assisted digital audio workstation (DAW) for Apple Silicon Macs. Edit audio, arrange MIDI, and mix in the same project, or make batch edits through chat. The assistant shows what it will change and waits for your approval. Basic editing requires no API key.
 
-**[Download the preview][download] · [Watch the demos](#video-demos)**
+## About Yinchao Yongxian
 
-[Getting started](#getting-started) · [Four-bar chorus sample](examples/README.md) · [Releases][release]
+ChatDaw is developed and maintained by the Yinchao Yongxian team. We develop music foundation models and turn them into tools that creators and developers can use directly.
+
+### Yinchao
+
+We built Yinchao so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
+
+[Visit Yinchao](https://web.yinchaoyongxian.com/)
+
+### Yinchao API Platform
+
+We built the Yinchao API Platform so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
+
+[Visit the Yinchao API Platform](https://platform.yinchaoyongxian.com/)
+
+### ChatDaw
+
+We built ChatDaw so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
+
+---
+
+**[Download the preview][download] · [Watch the one-minute overview][overview] · [Getting started](#getting-started)**
+
+[Four-bar chorus sample](examples/README.md) · [Releases][release]
+
+<img src="docs/media/chatdaw-banner.png" alt="ChatDaw banner" width="360">
 
 ## Video demos
 
@@ -59,26 +81,6 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. The scr
 - **Creative services:** optional music, cover art, and LRC tools. See [supported music APIs](docs/music-providers.md) (Chinese). Yinchao is not required. Live accounts and paid workflows have not been verified individually.
 - **AU / VST3:** optional local hosts for plug-ins installed by users; compatibility with every plug-in is not guaranteed.
 - **Diagnostics:** up to 4 MB of local operational logs. Crash reports export as single-line JSON and can be attached to an email manually. Nothing is uploaded automatically.
-
-## About Yinchao Yongxian
-
-ChatDaw is developed and maintained by the Yinchao Yongxian team. We develop music foundation models and turn them into tools that creators and developers can use directly.
-
-### Yinchao
-
-We built Yinchao so more people can turn ideas into songs. A few words, a photo, or an audio clip can be the starting point. Once you have a song, you can refine it and share it.
-
-[Visit Yinchao](https://web.yinchaoyongxian.com/)
-
-### Yinchao API Platform
-
-We built the Yinchao API Platform so developers can add song, lyric, and instrumental generation to their products without building those capabilities from scratch.
-
-[Visit the Yinchao API Platform](https://platform.yinchaoyongxian.com/)
-
-### ChatDaw
-
-We built ChatDaw so creators can finish a piece their own way once they have the material. Recut the chorus? Soften the piano? Those decisions are still yours. Edit by hand, or ask the assistant for a plan and approve it before it runs.
 
 ## Contributing
 
