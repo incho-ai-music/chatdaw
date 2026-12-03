@@ -12,7 +12,17 @@ ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DA
 
 [快速开始](#快速开始) · [四小节副歌示例](examples/README.md) · [发布页][release]
 
+## 项目总览
+
+1 分钟了解 ChatDaw 如何把音频编辑、MIDI 编曲和混音放在同一个工程中。[观看项目总览（1 分钟）][overview]
+
+[<img src="docs/media/overview-cover.jpg" alt="ChatDaw 项目总览视频封面" width="400">][overview]
+
 ## 第一次试用：把 MIDI 力度减半
+
+用一句话批量调低选中音符的力度，保留原有的强弱关系。[观看 MIDI 力度调整视频（48 秒）][midi]
+
+[<img src="docs/media/midi-velocity-cover.jpg" alt="ChatDaw MIDI 力度调整视频封面" width="400">][midi]
 
 打开[四小节副歌示例](examples/README.md)，选中四枚音符，输入「把选中的 MIDI 音符力度降低 50%，保留强弱关系。」助手会展示修改的音轨和音符范围，确认后才写入。
 
@@ -33,8 +43,6 @@ ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DA
 [选中音符](docs/media/midi-select.png) · [确认后的界面](docs/media/midi-result.png) · [完整示例工程界面](docs/media/four-bar-chorus.png)
 
 </details>
-
-[观看 MIDI 力度调整视频（48 秒）][midi]
 
 ## 更多演示
 

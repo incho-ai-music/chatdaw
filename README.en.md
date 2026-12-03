@@ -12,7 +12,17 @@ ChatDaw is an AI-assisted digital audio workstation (DAW) for Apple Silicon Macs
 
 [Getting started](#getting-started) · [Four-bar chorus sample](examples/README.md) · [Releases][release]
 
+## Project overview
+
+See how ChatDaw brings audio editing, MIDI arrangement, and mixing into one project. [Watch the one-minute overview][overview]
+
+[<img src="docs/media/overview-cover.jpg" alt="ChatDaw project overview video cover" width="400">][overview]
+
 ## First demo: Halve MIDI note velocity
+
+Use one request to soften selected notes while preserving their relative dynamics. [Watch the MIDI velocity edit (48 seconds)][midi]
+
+[<img src="docs/media/midi-velocity-cover.jpg" alt="ChatDaw MIDI velocity demo video cover" width="400">][midi]
 
 Open the [four-bar chorus sample](examples/README.md), select four notes, and ask: “Reduce the selected MIDI notes’ velocity by 50% while preserving their relative dynamics.” The assistant shows which track and notes will change and waits for confirmation.
 
@@ -33,8 +43,6 @@ Velocity is rounded to a MIDI integer. Pitch and position stay the same. The scr
 [Selected notes](docs/media/midi-select.png) · [After confirmation](docs/media/midi-result.png) · [Full sample project](docs/media/four-bar-chorus.png)
 
 </details>
-
-[Watch the MIDI velocity edit (48 seconds)][midi]
 
 ## More demos
 
