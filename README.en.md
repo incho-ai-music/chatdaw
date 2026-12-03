@@ -28,7 +28,7 @@ We built ChatDaw so creators can finish a piece their own way once they have the
 
 ---
 
-**[Download the preview][download] · [Watch the one-minute overview][overview] · [Getting started](#getting-started)**
+**[Download ChatDaw for Apple Silicon Macs][download] · [Watch the one-minute overview][overview] · [Getting started](#getting-started)**
 
 [Four-bar chorus sample](examples/README.md) · [Releases][release]
 

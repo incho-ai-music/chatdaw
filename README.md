@@ -28,7 +28,7 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 ---
 
-**[下载试用版][download] · [观看 1 分钟项目总览][overview] · [快速开始](#快速开始)**
+**[下载 ChatDaw（Apple Silicon Mac）][download] · [观看 1 分钟项目总览][overview] · [快速开始](#快速开始)**
 
 [四小节副歌示例](examples/README.md) · [发布页][release]
 
