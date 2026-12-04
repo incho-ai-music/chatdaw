@@ -97,9 +97,13 @@ ChatDaw 由音潮涌现团队开发和维护。我们研发音乐大模型，也
 
 欢迎反馈体验、提出改进和贡献代码。见[参与指南](CONTRIBUTING.md)和[安全反馈](SECURITY.md)。项目发布账号：[yinhcao](https://github.com/yinhcao/)。
 
+**使用反馈：** [developer@ycyx.tech](mailto:developer@ycyx.tech)。漏洞或敏感信息请按[私密安全反馈说明](SECURITY.md)报告。
+
 ## 许可与商业使用
 
 ChatDaw **源码公开，采用《ChatDaw 社区许可证 1.0》**，不是 OSI 定义下的开源许可证。具体授权范围、商业集成营收门槛及须单独授权的情形，以[许可证正文](LICENSE.md)为准。
+
+**商业授权联系邮箱：** [developer@ycyx.tech](mailto:developer@ycyx.tech)
 
 [商业使用说明](docs/commercial-use.zh.md) · [署名 Notice](Notice) · [第三方声明](THIRD-PARTY-NOTICES.md)
 
