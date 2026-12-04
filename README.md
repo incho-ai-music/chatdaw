@@ -2,9 +2,11 @@
 
 [中文](README.md) · [English](README.en.md)
 
+**仓库迁移公告：本项目已迁移至新地址 [https://github.com/incho-ai-music/chatdaw](https://github.com/incho-ai-music/chatdaw)，后续更新和维护将在新仓库进行。**
+
 **用对话编辑音乐工程，修改前先看计划。**
 
-**仓库迁移公告：本项目已迁移至新地址 [https://github.com/incho-ai-music/chatdaw](https://github.com/incho-ai-music/chatdaw)，后续更新和维护将在新仓库进行。**
+
 ChatDaw 是一款面向 Apple Silicon Mac 的对话式数字音频工作站（DAW）。你可以在同一个工程里剪音频、编 MIDI、做混音，也可以用自然语言批量编辑。助手会先列出要改的对象和操作，确认后再执行。基础编辑不需要 API Key。
 
 ## 关于音潮涌现
