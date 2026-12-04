@@ -1,12 +1,12 @@
 # 音乐模型接口
 
-「音乐模型」仅保存一个当前使用的服务。填写下表中的 HTTPS API 地址及对应服务的 API Key；模型名可空。填写的是 API 地址，不是网站首页。候选版已通过本地模拟验收，没有用真实付费账户逐家验证。
+「音乐模型」仅保存一个当前使用的服务。填写所选服务的 HTTPS API 地址和对应的 API Key，模型名可留空。请填写 API 地址，不是网站首页。相关接口已通过本地模拟测试，未用真实付费账户逐家验证。
 
 | 接口 | API 地址 | 默认模型 | 输出方式 |
 |---|---|---|---|
 | [音潮开放平台](https://platform.yinchaoyongxian.com/docs/guides/prompt-generate) | `https://open.yinchaoyongxian.com/api/v1` | `v4.5` | 普通生歌：提交后查询，收齐两首后导入。 |
-| [SunoAPI.org 网关](https://docs.sunoapi.org/suno-api/generate-music) | `https://api.sunoapi.org/api/v1` 或文档示例地址 `https://apibox.erweima.ai/api/v1` | `V6` | 以网关任务号查询，收齐结果后导入；不等同于 Suno 官网或其他中转站。 |
-| [MiniMax 音乐 API](https://platform.minimax.io/docs/api-reference/music-generation) | `https://api.minimax.io/v1` 或 `https://api.minimaxi.com/v1` | `music-3.0` | 等同一个生成请求返回一首歌，不额外轮询。需要已有音乐 API 权限；详见 [MiniMax 开通限制](https://platform.minimax.io/docs/guides/music-generation)。 |
+
+**Suno：** 支持通过兼容的第三方网关生成歌曲。请使用该网关提供的 API 地址和 Key，不支持直接连接 Suno 官网。
 
 已有 Suno 网关配置在没保存新设置时沿用旧 Key、模型和回调地址；仅保存新的当前配置不会改写 `proxy/.env`。旧版双表单留下的配置仅在没有既有环境配置时选取最近保存的一份。
 
