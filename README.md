@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-**仓库迁移公告：本项目已迁移至新地址 [https://github.com/incho-ai-music/chatdaw](https://github.com/incho-ai-music/chatdaw)，后续更新和维护将在新仓库进行。**
+
 
 **用对话编辑音乐工程，修改前先看计划。**
 
