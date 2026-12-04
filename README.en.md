@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md)
 
+**Repository Migration Notice: This project has moved to [https://github.com/incho-ai-music/chatdaw](https://github.com/incho-ai-music/chatdaw). All future updates and maintenance will take place in the new repository.**
+
 **Edit music in chat. Review the plan before it runs.**
 
 ChatDaw is an AI-assisted digital audio workstation (DAW) for Apple Silicon Macs. Edit audio, arrange MIDI, and mix in the same project, or make batch edits through chat. The assistant shows what it will change and waits for your approval. Basic editing requires no API key.
