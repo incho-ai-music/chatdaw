@@ -97,9 +97,13 @@ Core Contributors: [@liuzhongbo97](https://github.com/liuzhongbo97) · [@Zephyrs
 
 See [CONTRIBUTING](CONTRIBUTING.md) and [security reporting](SECURITY.md). Release account: [yinhcao](https://github.com/yinhcao/).
 
+**General feedback:** [developer@ycyx.tech](mailto:developer@ycyx.tech). For vulnerabilities or sensitive information, follow the [private security reporting instructions](SECURITY.md).
+
 ## License and commercial use
 
 ChatDaw is **source-available under the ChatDaw Community License 1.0**, not under an OSI-approved open-source license. See the [controlling Chinese license](LICENSE.md) for the terms, revenue threshold, and uses that require separate written authorization.
+
+**Commercial licensing:** [developer@ycyx.tech](mailto:developer@ycyx.tech)
 
 [Commercial use guide](docs/commercial-use.en.md) · [Notice](Notice) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
