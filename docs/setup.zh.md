@@ -26,7 +26,7 @@ Intel Mac、Windows 及其他 Node.js 版本不在本次验证范围内。
 | 用途 | 本地配置 | 说明 |
 |---|---|---|
 | 文本助手 | 右上角「文本助手」 | 需兼容 `/chat/completions` 和所需工具调用；各模型未逐一实测。 |
-| 歌曲生成 | 右上角「音乐模型」 | 填 API 地址和 Key，模型名可留空。仅匹配[列出的音乐接口](music-providers.md)。 |
+| 歌曲生成 | 右上角「音乐模型」 | 填写兼容服务的 API 地址和 Key，模型名可留空。参见[音乐模型配置](music-providers.md)。 |
 | 图片生成 | `IMAGE_API_BASE_URL`、`IMAGE_API_KEY`、`IMAGE_MODEL` | 与文本服务分开；当前候选要求接口兼容 `/images/generations` 且返回 `b64_json`。 |
 | LRC 音频对齐 | `VOLCENGINE_ATA_APP_ID`、`VOLCENGINE_ATA_ACCESS_TOKEN` | 具体权限和费用以服务商为准；歌词整理、估算时间轴和音频对齐是不同能力。 |
 
