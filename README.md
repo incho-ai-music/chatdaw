@@ -110,7 +110,7 @@ ChatDaw **源码公开，采用《ChatDaw 社区许可证 1.0》**，不是 OSI 
 
 [release]: https://github.com/yinhcao/chatdaw/releases
 [download]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/ChatDaw-v1.0.0-macOS-arm64.zip
-[overview]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-overview.mp4
+[overview]: https://youtu.be/61RxnRFRFPg
 [midi]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-midi-velocity.mp4
 [humming]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-humming.mp4
 [mixing]: https://github.com/yinhcao/chatdaw/releases/download/v1.0.0/chatdaw-mixing.mp4
